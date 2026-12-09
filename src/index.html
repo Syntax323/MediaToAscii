@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data: blob:; media-src file: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Media to ASCII</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <pre class="logo">█▀▄▀█ █▀▀ █▀▄ █ ▄▀█   ▀▄   ▄▀█ █▀ █▀▀ █ █
+█ ▀ █ ██▄ █▄▀ █ █▀█   ▄▀   █▀█ ▄█ █▄▄ █ █</pre>
+  <div class="status" id="status">no file</div>
+</header>
+
+<main>
+  <section class="controls">
+    <h2>// source</h2>
+    <div class="drop" id="drop">Drop an image or video here or <button id="browse">browse…</button></div>
+    <div class="file hidden" id="fileBox"><b id="fileName"></b><small id="fileInfo"></small></div>
+
+    <h2>// look</h2>
+    <div class="row"><label>Characters</label>
+      <div class="seg" data-key="charset"><button data-val="classic">Classic</button><button data-val="detailed">Detailed</button><button data-val="blocks">Blocks</button><button data-val="binary">Binary</button></div></div>
+    <div class="row"><label>Color</label>
+      <div class="seg" data-key="colorMode"><button data-val="color">Color</button><button data-val="bw">B&amp;W</button><button data-val="green">Green</button><button data-val="amber">Amber</button></div></div>
+    <div class="row"><label>Columns <b id="colsVal"></b></label><input type="range" id="cols" min="20" max="480" step="2"></div>
+    <div class="row"><label>Glyph size <b id="fontVal"></b></label><input type="range" id="fontSize" min="6" max="32" step="1"></div>
+    <div class="row"><label>Brightness <b id="gainVal"></b></label><input type="range" id="gain" min="0.3" max="3" step="0.05"></div>
+    <div class="row"><label>Contrast <b id="contrastVal"></b></label><input type="range" id="contrast" min="0.3" max="3" step="0.05"></div>
+    <p class="hint" id="sizeHint"></p>
+    <button class="ghost small" id="resetLook">Reset look</button>
+
+    <div id="videoOpts" class="hidden">
+      <h2>// video export</h2>
+      <div class="row"><label>Format</label>
+        <div class="seg" data-key="format"><button data-val="mp4">MP4</button><button data-val="gif">GIF</button></div></div>
+      <div class="row"><label>Frame rate</label>
+        <div class="seg" data-key="fps"><button data-val="source">Source</button><button data-val="30">30</button><button data-val="24">24</button><button data-val="15">15</button><button data-val="10">10</button></div></div>
+      <div class="row" id="audioRow"><label><input type="checkbox" id="audio"> Keep audio</label></div>
+      <div class="row"><label>Range</label>
+        <div class="range"><input type="text" id="rangeStart" placeholder="start" spellcheck="false"> → <input type="text" id="rangeEnd" placeholder="end" spellcheck="false">
+          <button class="ghost small" id="markIn" title="Set start to the current position">[ in</button><button class="ghost small" id="markOut" title="Set end to the current position">out ]</button></div></div>
+    </div>
+
+    <h2>// export</h2>
+    <div id="imageActions" class="actions">
+      <button class="primary" data-act="png">Save PNG</button>
+      <div class="grid3"><button data-act="txt">Save TXT</button><button data-act="html">Save HTML</button><button data-act="copy">Copy text</button></div>
+    </div>
+    <div id="videoActions" class="actions hidden">
+      <button class="primary" data-act="video">Export video</button>
+      <div class="grid3"><button data-act="png">Frame PNG</button><button data-act="txt">Frame TXT</button><button data-act="copy">Copy frame</button></div>
+    </div>
+    <p class="hint" id="msg"></p>
+  </section>
+
+  <section class="preview" id="preview">
+    <canvas id="out"></canvas>
+    <div class="empty" id="empty"><pre>
+   drop a picture or a video anywhere
+
+   png  jpg  webp  gif  bmp  tiff  heic
+   mp4  mkv  webm  mov  avi  wmv  ...
+
+   ctrl+o open   ctrl+s save   space play/pause</pre></div>
+    <div class="busy hidden" id="busy"><div><span id="busyText">working…</span><div class="bar"><i id="busyBar"></i></div><button class="ghost" id="busyCancel">Cancel</button></div></div>
+    <div class="player hidden" id="player">
+      <button id="play" class="ghost">▶</button>
+      <input type="range" id="seek" min="0" max="1000" value="0">
+      <span id="time">0:00 / 0:00</span>
+      <button id="mute" class="ghost" title="Preview sound">♪ off</button>
+    </div>
+    <div class="dropHint hidden" id="dropHint">drop to open</div>
+  </section>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body></html>
